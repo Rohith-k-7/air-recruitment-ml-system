@@ -1,0 +1,150 @@
+/* Minimalist Corporate Palette */
+:root {
+    --color-primary: #007BFF;       /* Vibrant Blue */
+    --color-success: #28A745;       /* Success Green */
+    --color-danger: #ff0000;        /* Alert Red */
+    --color-background: #74a1ce;    /* Soft Light Gray */
+    --color-container: #a2def7;     /* Pure White */
+    --color-text: #01070e;          /* Dark Charcoal */
+    --color-border: #880ed3;        /* Medium Light Gray */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Slightly more modern font */
+    background-color: var(--color-background);
+    color: var(--color-text);
+    margin: 0;
+    padding: 40px; /* Increased padding */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ensures background covers full viewport */
+}
+
+.container {
+    background-color: var(--color-container);
+    padding: 40px; /* Increased padding */
+    border-radius: 12px; /* Smoother corners */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Premium, deeper shadow */
+    max-width: 1000px;
+    width: 100%;
+    border-top: 5px solid var(--color-primary); /* Accent line for professional feel */
+}
+
+h1 {
+    text-align: center;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+    font-size: 2.2em;
+    font-weight: 600;
+}
+
+p {
+    text-align: center;
+    color: #0c0701; /* Muted gray for description text */
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px; /* Increased gap */
+    margin-bottom: 30px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 8px;
+    font-weight: 500; /* Lighter bold */
+    color: var(--color-text);
+    font-size: 0.95em;
+}
+
+input[type="text"], 
+input[type="number"],
+select {
+    padding: 12px; /* Larger input field */
+    border: 1px solid var(--color-primary);
+    border-radius: 6px; /* Slightly more rounded */
+    box-sizing: border-box;
+    width: 100%;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Focus glow */
+    outline: none;
+}
+
+.submit-button {
+    display: block;
+    width: 100%;
+    padding: 16px; /* Larger, more prominent button */
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.submit-button:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
+
+.submit-button:active {
+    transform: translateY(1px); /* Little press effect */
+}
+
+.result-box {
+    margin-top: 40px;
+    padding: 25px; /* Larger padding */
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.3em;
+    font-weight: 600;
+}
+
+.result-box h2 {
+    margin-top: 0;
+    font-size: 1.5em;
+}
+
+.hired {
+    background-color: #a6fda2; /* Light success background */
+    color: var(--color-success);
+    border: 1px solid #afffb2;
+}
+
+.not-hired {
+    background-color: #ff8f8f; /* Light danger background */
+    color: var(--color-danger);
+    border: 1px solid #ff6c6c;
+}
+
+/* Responsive adjustment for smaller screens */
+@media (max-width: 992px) {
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .container {
+        padding: 20px;
+    }
+}

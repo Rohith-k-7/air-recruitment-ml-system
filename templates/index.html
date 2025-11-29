@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fair Recruitment Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Fair Recruitment Predictor</h1>
+        <p>Input the candidate's details to predict the Hiring Decision.</p>
+        
+        <form method="POST" action="/">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="Gender">Gender</label>
+                    <select id="Gender" name="Gender" required>
+                        {% for option in gender_options %}
+                            <option value="{{ option }}">{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Age">Age</label>
+                    <input type="number" id="Age" name="Age" min="18" max="70" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Education_Level">Education Level</label>
+                    <select id="Education_Level" name="Education_Level" required>
+                        {% for option in education_options %}
+                            <option value="{{ option }}">{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Experience_Years">Experience Years</label>
+                    <input type="number" id="Experience_Years" name="Experience_Years" min="0" max="40" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Skill_Score">Skill Score (0-100)</label>
+                    <input type="number" id="Skill_Score" name="Skill_Score" min="0" max="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Aptitude_Test_Score">Aptitude Test Score (0-100)</label>
+                    <input type="number" id="Aptitude_Test_Score" name="Aptitude_Test_Score" min="0" max="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Technical_Test_Score">Technical Test Score (0-100)</label>
+                    <input type="number" id="Technical_Test_Score" name="Technical_Test_Score" min="0" max="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Communication_Score">Communication Score (0-100)</label>
+                    <input type="number" id="Communication_Score" name="Communication_Score" min="0" max="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Certifications_Count">Certifications Count</label>
+                    <input type="number" id="Certifications_Count" name="Certifications_Count" min="0" max="10" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="Previous_Companies">Previous Companies</label>
+                    <input type="number" id="Previous_Companies" name="Previous_Companies" min="0" max="20" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Interview_Score">Interview Score (0-100)</label>
+                    <input type="number" id="Interview_Score" name="Interview_Score" min="0" max="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Location">Location</label>
+                    <select id="Location" name="Location" required>
+                        {% for option in location_options %}
+                            <option value="{{ option }}">{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Job_Role_Applied">Job Role Applied</label>
+                    <select id="Job_Role_Applied" name="Job_Role_Applied" required>
+                        {% for option in job_role_options %}
+                            <option value="{{ option }}">{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Expected_Salary">Expected Salary</label>
+                    <input type="number" id="Expected_Salary" name="Expected_Salary" min="20000" required>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button">Get Hiring Decision</button>
+        </form>
+
+        {% if prediction_result %}
+            <div class="result-box {{ 'not-hired' if 'Not Hired' in prediction_result else 'hired' }}">
+                <h2>Prediction Result:</h2>
+                <p>{{ prediction_result }}</p>
+            </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>
